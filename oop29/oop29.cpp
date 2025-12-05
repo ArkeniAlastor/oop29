@@ -22,17 +22,23 @@ public:
 		  bonusPercentage(bp), incomeTax(it), daysWorked(dw), workingDays(wd),
 		  accruedAmount(0), withheldAmount(0) {}
 
-	virtual void calculatePayment() = 0;
+	void calculateAccrued() {
+		double dailyRate = salary / workingDays;
+		double basePay = dailyRate * daysWorked;
+		double bonus = basePay * (bonusPercentage / 100.0);
+		accruedAmount = basePay + bonus;
+	}
+
+	void calculateWithheld() {
+		double pensionFund = accruedAmount * 0.01;
+		double tax = (accruedAmount - pensionFund) * 0.13;
+		withheldAmount = pensionFund + tax;
+	}
 
 	void displayPaymentInfo() {
 		cout << "Employee: " << surname << " " << name << " " << patronymic << endl;
 		cout << "Accrued Amount: " << accruedAmount << endl;
 		cout << "Withheld Amount: " << withheldAmount << endl;
 	}
-
-	virtual void Exerience() {
-
-	}
-
 
 };
